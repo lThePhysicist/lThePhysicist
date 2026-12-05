@@ -1,0 +1,581 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-label="Mert Konyar - Embedded, FPGA and Radar DSP">
+<style>
+.asm{font:11px 'Courier New',monospace;fill:#3f6b4f}
+.col{animation:scroll 26s linear infinite}
+.col2{animation:scroll 34s linear infinite}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tr{fill:none;stroke:#b87333;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pu{fill:none;stroke:#ffcf6b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26 1400;filter:url(#glow)}
+@keyframes flow{from{stroke-dashoffset:1426}to{stroke-dashoffset:0}}
+.pad{fill:#b87333;stroke:#6e4520;stroke-width:1.5}
+.via{fill:#0d2318}
+.silk{font-family:'Courier New',monospace;fill:#e9e4d4}
+.led{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.cur{animation:blink 1s steps(1) infinite}
+</style>
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#123222"/></pattern><clipPath id="board"><rect x="0" y="0" width="1000" height="330" rx="14"/></clipPath></defs>
+<g clip-path="url(#board)"><rect width="1000" height="330" fill="#0d2318"/><rect width="1000" height="330" fill="url(#dots)"/>
+<g class="col" opacity="0.42"><text x="18" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="18" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="18" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="18" dy="16">sei</tspan>
+<tspan x="18" dy="16">andi r17, 0x1E</tspan>
+<tspan x="18" dy="16">nop</tspan>
+<tspan x="18" dy="16">sub.w #512, R12</tspan>
+<tspan x="18" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="18" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="18" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="18" dy="16">reti</tspan>
+<tspan x="18" dy="16">call #mac_sq</tspan>
+<tspan x="18" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="18" dy="16">DSB</tspan>
+<tspan x="18" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="18" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="18" dy="16">BNE loop</tspan>
+<tspan x="18" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="18" dy="16">rcall send_nec</tspan>
+<tspan x="18" dy="16">BL fir_q15</tspan>
+<tspan x="18" dy="16">WFI</tspan>
+<tspan x="18" dy="16">MOV R0, #0x20</tspan>
+<tspan x="18" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="18" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="18" dy="16">breq sleep_mode</tspan>
+<tspan x="18" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="18" dy="16">out DDRB, r16</tspan>
+<tspan x="18" dy="16">CMP R2, #255</tspan>
+<tspan x="18" dy="16">sleep</tspan>
+<tspan x="18" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="18" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="18" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="18" dy="16">in r17, PINB</tspan>
+<tspan x="18" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="18" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="18" dy="16">lpm r0, Z+</tspan>
+<tspan x="18" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="18" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="18" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="18" dy="16">sei</tspan>
+<tspan x="18" dy="16">andi r17, 0x1E</tspan>
+<tspan x="18" dy="16">nop</tspan>
+<tspan x="18" dy="16">sub.w #512, R12</tspan>
+<tspan x="18" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="18" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="18" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="18" dy="16">reti</tspan>
+<tspan x="18" dy="16">call #mac_sq</tspan>
+<tspan x="18" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="18" dy="16">DSB</tspan>
+<tspan x="18" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="18" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="18" dy="16">BNE loop</tspan>
+<tspan x="18" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="18" dy="16">rcall send_nec</tspan>
+<tspan x="18" dy="16">BL fir_q15</tspan>
+<tspan x="18" dy="16">WFI</tspan>
+<tspan x="18" dy="16">MOV R0, #0x20</tspan>
+<tspan x="18" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="18" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="18" dy="16">breq sleep_mode</tspan>
+<tspan x="18" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="18" dy="16">out DDRB, r16</tspan>
+<tspan x="18" dy="16">CMP R2, #255</tspan>
+<tspan x="18" dy="16">sleep</tspan>
+<tspan x="18" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="18" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="18" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="18" dy="16">in r17, PINB</tspan>
+<tspan x="18" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="18" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="18" dy="16">lpm r0, Z+</tspan>
+<tspan x="18" dy="16">PUSH {R4-R7, LR}</tspan>
+</text></g>
+<g class="col2" opacity="0.42"><text x="183" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="183" dy="16">sub.w #512, R12</tspan>
+<tspan x="183" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="183" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="183" dy="16">reti</tspan>
+<tspan x="183" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="183" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="183" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="183" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="183" dy="16">BL fir_q15</tspan>
+<tspan x="183" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="183" dy="16">in r17, PINB</tspan>
+<tspan x="183" dy="16">andi r17, 0x1E</tspan>
+<tspan x="183" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="183" dy="16">WFI</tspan>
+<tspan x="183" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="183" dy="16">sei</tspan>
+<tspan x="183" dy="16">MOV R0, #0x20</tspan>
+<tspan x="183" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="183" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="183" dy="16">out DDRB, r16</tspan>
+<tspan x="183" dy="16">call #mac_sq</tspan>
+<tspan x="183" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="183" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="183" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="183" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="183" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="183" dy="16">breq sleep_mode</tspan>
+<tspan x="183" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="183" dy="16">nop</tspan>
+<tspan x="183" dy="16">CMP R2, #255</tspan>
+<tspan x="183" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="183" dy="16">sleep</tspan>
+<tspan x="183" dy="16">BNE loop</tspan>
+<tspan x="183" dy="16">rcall send_nec</tspan>
+<tspan x="183" dy="16">DSB</tspan>
+<tspan x="183" dy="16">lpm r0, Z+</tspan>
+<tspan x="183" dy="16">sub.w #512, R12</tspan>
+<tspan x="183" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="183" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="183" dy="16">reti</tspan>
+<tspan x="183" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="183" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="183" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="183" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="183" dy="16">BL fir_q15</tspan>
+<tspan x="183" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="183" dy="16">in r17, PINB</tspan>
+<tspan x="183" dy="16">andi r17, 0x1E</tspan>
+<tspan x="183" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="183" dy="16">WFI</tspan>
+<tspan x="183" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="183" dy="16">sei</tspan>
+<tspan x="183" dy="16">MOV R0, #0x20</tspan>
+<tspan x="183" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="183" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="183" dy="16">out DDRB, r16</tspan>
+<tspan x="183" dy="16">call #mac_sq</tspan>
+<tspan x="183" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="183" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="183" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="183" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="183" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="183" dy="16">breq sleep_mode</tspan>
+<tspan x="183" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="183" dy="16">nop</tspan>
+<tspan x="183" dy="16">CMP R2, #255</tspan>
+<tspan x="183" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="183" dy="16">sleep</tspan>
+<tspan x="183" dy="16">BNE loop</tspan>
+<tspan x="183" dy="16">rcall send_nec</tspan>
+<tspan x="183" dy="16">DSB</tspan>
+<tspan x="183" dy="16">lpm r0, Z+</tspan>
+</text></g>
+<g class="col" opacity="0.42"><text x="348" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="348" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="348" dy="16">lpm r0, Z+</tspan>
+<tspan x="348" dy="16">breq sleep_mode</tspan>
+<tspan x="348" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="348" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="348" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="348" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="348" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="348" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="348" dy="16">reti</tspan>
+<tspan x="348" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="348" dy="16">sub.w #512, R12</tspan>
+<tspan x="348" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="348" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="348" dy="16">nop</tspan>
+<tspan x="348" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="348" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="348" dy="16">sleep</tspan>
+<tspan x="348" dy="16">BNE loop</tspan>
+<tspan x="348" dy="16">call #mac_sq</tspan>
+<tspan x="348" dy="16">WFI</tspan>
+<tspan x="348" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="348" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="348" dy="16">BL fir_q15</tspan>
+<tspan x="348" dy="16">out DDRB, r16</tspan>
+<tspan x="348" dy="16">MOV R0, #0x20</tspan>
+<tspan x="348" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="348" dy="16">DSB</tspan>
+<tspan x="348" dy="16">sei</tspan>
+<tspan x="348" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="348" dy="16">andi r17, 0x1E</tspan>
+<tspan x="348" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="348" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="348" dy="16">rcall send_nec</tspan>
+<tspan x="348" dy="16">in r17, PINB</tspan>
+<tspan x="348" dy="16">CMP R2, #255</tspan>
+<tspan x="348" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="348" dy="16">lpm r0, Z+</tspan>
+<tspan x="348" dy="16">breq sleep_mode</tspan>
+<tspan x="348" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="348" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="348" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="348" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="348" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="348" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="348" dy="16">reti</tspan>
+<tspan x="348" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="348" dy="16">sub.w #512, R12</tspan>
+<tspan x="348" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="348" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="348" dy="16">nop</tspan>
+<tspan x="348" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="348" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="348" dy="16">sleep</tspan>
+<tspan x="348" dy="16">BNE loop</tspan>
+<tspan x="348" dy="16">call #mac_sq</tspan>
+<tspan x="348" dy="16">WFI</tspan>
+<tspan x="348" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="348" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="348" dy="16">BL fir_q15</tspan>
+<tspan x="348" dy="16">out DDRB, r16</tspan>
+<tspan x="348" dy="16">MOV R0, #0x20</tspan>
+<tspan x="348" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="348" dy="16">DSB</tspan>
+<tspan x="348" dy="16">sei</tspan>
+<tspan x="348" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="348" dy="16">andi r17, 0x1E</tspan>
+<tspan x="348" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="348" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="348" dy="16">rcall send_nec</tspan>
+<tspan x="348" dy="16">in r17, PINB</tspan>
+<tspan x="348" dy="16">CMP R2, #255</tspan>
+</text></g>
+<g class="col2" opacity="0.42"><text x="513" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="513" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="513" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="513" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="513" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="513" dy="16">sub.w #512, R12</tspan>
+<tspan x="513" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="513" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="513" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="513" dy="16">sleep</tspan>
+<tspan x="513" dy="16">MOV R0, #0x20</tspan>
+<tspan x="513" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="513" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="513" dy="16">CMP R2, #255</tspan>
+<tspan x="513" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="513" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="513" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="513" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="513" dy="16">andi r17, 0x1E</tspan>
+<tspan x="513" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="513" dy="16">call #mac_sq</tspan>
+<tspan x="513" dy="16">BL fir_q15</tspan>
+<tspan x="513" dy="16">reti</tspan>
+<tspan x="513" dy="16">rcall send_nec</tspan>
+<tspan x="513" dy="16">in r17, PINB</tspan>
+<tspan x="513" dy="16">lpm r0, Z+</tspan>
+<tspan x="513" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="513" dy="16">breq sleep_mode</tspan>
+<tspan x="513" dy="16">DSB</tspan>
+<tspan x="513" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="513" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="513" dy="16">BNE loop</tspan>
+<tspan x="513" dy="16">sei</tspan>
+<tspan x="513" dy="16">WFI</tspan>
+<tspan x="513" dy="16">nop</tspan>
+<tspan x="513" dy="16">out DDRB, r16</tspan>
+<tspan x="513" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="513" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="513" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="513" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="513" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="513" dy="16">sub.w #512, R12</tspan>
+<tspan x="513" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="513" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="513" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="513" dy="16">sleep</tspan>
+<tspan x="513" dy="16">MOV R0, #0x20</tspan>
+<tspan x="513" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="513" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="513" dy="16">CMP R2, #255</tspan>
+<tspan x="513" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="513" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="513" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="513" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="513" dy="16">andi r17, 0x1E</tspan>
+<tspan x="513" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="513" dy="16">call #mac_sq</tspan>
+<tspan x="513" dy="16">BL fir_q15</tspan>
+<tspan x="513" dy="16">reti</tspan>
+<tspan x="513" dy="16">rcall send_nec</tspan>
+<tspan x="513" dy="16">in r17, PINB</tspan>
+<tspan x="513" dy="16">lpm r0, Z+</tspan>
+<tspan x="513" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="513" dy="16">breq sleep_mode</tspan>
+<tspan x="513" dy="16">DSB</tspan>
+<tspan x="513" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="513" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="513" dy="16">BNE loop</tspan>
+<tspan x="513" dy="16">sei</tspan>
+<tspan x="513" dy="16">WFI</tspan>
+<tspan x="513" dy="16">nop</tspan>
+<tspan x="513" dy="16">out DDRB, r16</tspan>
+<tspan x="513" dy="16">POP {R4-R7, PC}</tspan>
+</text></g>
+<g class="col" opacity="0.42"><text x="678" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="678" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="678" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="678" dy="16">call #mac_sq</tspan>
+<tspan x="678" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="678" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="678" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="678" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="678" dy="16">BL fir_q15</tspan>
+<tspan x="678" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="678" dy="16">breq sleep_mode</tspan>
+<tspan x="678" dy="16">sub.w #512, R12</tspan>
+<tspan x="678" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="678" dy="16">reti</tspan>
+<tspan x="678" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="678" dy="16">rcall send_nec</tspan>
+<tspan x="678" dy="16">out DDRB, r16</tspan>
+<tspan x="678" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="678" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="678" dy="16">sei</tspan>
+<tspan x="678" dy="16">nop</tspan>
+<tspan x="678" dy="16">BNE loop</tspan>
+<tspan x="678" dy="16">sleep</tspan>
+<tspan x="678" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="678" dy="16">MOV R0, #0x20</tspan>
+<tspan x="678" dy="16">in r17, PINB</tspan>
+<tspan x="678" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="678" dy="16">WFI</tspan>
+<tspan x="678" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="678" dy="16">andi r17, 0x1E</tspan>
+<tspan x="678" dy="16">CMP R2, #255</tspan>
+<tspan x="678" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="678" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="678" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="678" dy="16">DSB</tspan>
+<tspan x="678" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="678" dy="16">lpm r0, Z+</tspan>
+<tspan x="678" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="678" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="678" dy="16">call #mac_sq</tspan>
+<tspan x="678" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="678" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="678" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="678" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="678" dy="16">BL fir_q15</tspan>
+<tspan x="678" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="678" dy="16">breq sleep_mode</tspan>
+<tspan x="678" dy="16">sub.w #512, R12</tspan>
+<tspan x="678" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="678" dy="16">reti</tspan>
+<tspan x="678" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="678" dy="16">rcall send_nec</tspan>
+<tspan x="678" dy="16">out DDRB, r16</tspan>
+<tspan x="678" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="678" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="678" dy="16">sei</tspan>
+<tspan x="678" dy="16">nop</tspan>
+<tspan x="678" dy="16">BNE loop</tspan>
+<tspan x="678" dy="16">sleep</tspan>
+<tspan x="678" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="678" dy="16">MOV R0, #0x20</tspan>
+<tspan x="678" dy="16">in r17, PINB</tspan>
+<tspan x="678" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="678" dy="16">WFI</tspan>
+<tspan x="678" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="678" dy="16">andi r17, 0x1E</tspan>
+<tspan x="678" dy="16">CMP R2, #255</tspan>
+<tspan x="678" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="678" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="678" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="678" dy="16">DSB</tspan>
+<tspan x="678" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="678" dy="16">lpm r0, Z+</tspan>
+</text></g>
+<g class="col2" opacity="0.42"><text x="843" y="0" font-family="Courier New,monospace" font-size="11" fill="#3f6b4f">
+<tspan x="843" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="843" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="843" dy="16">BL fir_q15</tspan>
+<tspan x="843" dy="16">DSB</tspan>
+<tspan x="843" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="843" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="843" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="843" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="843" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="843" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="843" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="843" dy="16">lpm r0, Z+</tspan>
+<tspan x="843" dy="16">andi r17, 0x1E</tspan>
+<tspan x="843" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="843" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="843" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="843" dy="16">reti</tspan>
+<tspan x="843" dy="16">breq sleep_mode</tspan>
+<tspan x="843" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="843" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="843" dy="16">nop</tspan>
+<tspan x="843" dy="16">sleep</tspan>
+<tspan x="843" dy="16">sub.w #512, R12</tspan>
+<tspan x="843" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="843" dy="16">WFI</tspan>
+<tspan x="843" dy="16">CMP R2, #255</tspan>
+<tspan x="843" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="843" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="843" dy="16">out DDRB, r16</tspan>
+<tspan x="843" dy="16">BNE loop</tspan>
+<tspan x="843" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="843" dy="16">rcall send_nec</tspan>
+<tspan x="843" dy="16">sei</tspan>
+<tspan x="843" dy="16">call #mac_sq</tspan>
+<tspan x="843" dy="16">MOV R0, #0x20</tspan>
+<tspan x="843" dy="16">in r17, PINB</tspan>
+<tspan x="843" dy="16">PUSH {R4-R7, LR}</tspan>
+<tspan x="843" dy="16">xor.b #BIT0, &P1OUT</tspan>
+<tspan x="843" dy="16">BL fir_q15</tspan>
+<tspan x="843" dy="16">DSB</tspan>
+<tspan x="843" dy="16">LDR R1, =0x40004000</tspan>
+<tspan x="843" dy="16">POP {R4-R7, PC}</tspan>
+<tspan x="843" dy="16">mov.w #WDTPW+WDTHOLD, &WDTCTL</tspan>
+<tspan x="843" dy="16">ldi ZL, lo8(table)</tspan>
+<tspan x="843" dy="16">VMUL.F32 S0, S1, S2</tspan>
+<tspan x="843" dy="16">SMLAD R0, R1, R2, R0</tspan>
+<tspan x="843" dy="16">LSLS R2, R3, #4</tspan>
+<tspan x="843" dy="16">lpm r0, Z+</tspan>
+<tspan x="843" dy="16">andi r17, 0x1E</tspan>
+<tspan x="843" dy="16">STR R0, [R1, #0x0C]</tspan>
+<tspan x="843" dy="16">bis.w #GIE, SR</tspan>
+<tspan x="843" dy="16">bis.b #BIT0, &P1DIR</tspan>
+<tspan x="843" dy="16">reti</tspan>
+<tspan x="843" dy="16">breq sleep_mode</tspan>
+<tspan x="843" dy="16">sbi PORTB, PB0</tspan>
+<tspan x="843" dy="16">mov.w &ADC10MEM, R12</tspan>
+<tspan x="843" dy="16">nop</tspan>
+<tspan x="843" dy="16">sleep</tspan>
+<tspan x="843" dy="16">sub.w #512, R12</tspan>
+<tspan x="843" dy="16">ADDS R2, R2, R0</tspan>
+<tspan x="843" dy="16">WFI</tspan>
+<tspan x="843" dy="16">CMP R2, #255</tspan>
+<tspan x="843" dy="16">ldi r16, 0xFF</tspan>
+<tspan x="843" dy="16">cbi PORTB, PB0</tspan>
+<tspan x="843" dy="16">out DDRB, r16</tspan>
+<tspan x="843" dy="16">BNE loop</tspan>
+<tspan x="843" dy="16">QADD16 R3, R3, R4</tspan>
+<tspan x="843" dy="16">rcall send_nec</tspan>
+<tspan x="843" dy="16">sei</tspan>
+<tspan x="843" dy="16">call #mac_sq</tspan>
+<tspan x="843" dy="16">MOV R0, #0x20</tspan>
+<tspan x="843" dy="16">in r17, PINB</tspan>
+</text></g>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0d2318" stop-opacity="0.9"/><stop offset="0.55" stop-color="#0d2318" stop-opacity="0.75"/><stop offset="0.75" stop-color="#0d2318" stop-opacity="0.2"/></linearGradient>
+<rect x="0" y="0" width="1000" height="330" fill="url(#fade)"/>
+<rect x="746.5555555555555" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="758.1111111111111" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="769.6666666666666" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="781.2222222222222" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="792.7777777777778" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="804.3333333333334" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="815.8888888888889" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="827.4444444444445" y="99.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="842.0" y="121.55555555555556" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="133.11111111111111" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="144.66666666666666" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="156.22222222222223" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="167.77777777777777" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="179.33333333333331" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="190.88888888888889" width="14" height="6" fill="#cfcfcf"/>
+<rect x="842.0" y="202.44444444444446" width="14" height="6" fill="#cfcfcf"/>
+<rect x="827.4444444444445" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="815.8888888888889" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="804.3333333333334" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="792.7777777777778" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="781.2222222222222" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="769.6666666666666" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="758.1111111111111" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="746.5555555555555" y="217.0" width="6" height="14" fill="#cfcfcf"/>
+<rect x="724.0" y="202.44444444444446" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="190.88888888888889" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="179.33333333333334" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="167.77777777777777" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="156.22222222222223" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="144.66666666666669" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="133.11111111111111" width="14" height="6" fill="#cfcfcf"/>
+<rect x="724.0" y="121.55555555555556" width="14" height="6" fill="#cfcfcf"/>
+<path d="M749.6,99.0 L749.6,81.0 L729.6,61.0 L729.6,21.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772.7,99.0 L772.7,69.0 L720.7,17.0 L720.7,10.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.8,99.0 L795.8,55.0 L815.8,35.0 L815.8,15.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M818.9,99.0 L818.9,55.0 L870.9,3.0 L870.9,10.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856.0,124.6 L900.0,124.6 L920.0,144.6 L990.0,144.6" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856.0,147.7 L874.0,147.7 L926.0,199.7 L966.0,199.7" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856.0,170.8 L900.0,170.8 L920.0,150.8 L990.0,150.8" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856.0,193.9 L900.0,193.9 L920.0,173.9 L990.0,173.9" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.4,231.0 L830.4,261.0 L882.4,313.0 L882.4,320.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M807.3,231.0 L807.3,249.0 L843.3,285.0 L843.3,320.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784.2,231.0 L784.2,275.0 L820.2,311.0 L820.2,320.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M761.1,231.0 L761.1,261.0 L741.1,281.0 L741.1,320.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,205.4 L694.0,205.4 L658.0,169.4 L618.0,169.4" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,182.3 L694.0,182.3 L658.0,146.3 L560.0,146.3" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,159.2 L694.0,159.2 L642.0,107.2 L602.0,107.2" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,136.1 L694.0,136.1 L658.0,100.1 L618.0,100.1" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,193.9 L684.0,193.9 L544.1,54.0 L40.0,54.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724.0,136.1 L684.0,136.1 L544.1,276.0 L40.0,276.0" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.6,99.0 L749.6,81.0 L729.6,61.0 L729.6,21.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 3.33s linear 2.54s infinite reverse"/>
+<circle cx="729.6" cy="21.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="729.6" cy="21.0" r="2.4" fill="#0d2318"/>
+<path d="M772.7,99.0 L772.7,69.0 L720.7,17.0 L720.7,10.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.43s linear 3.78s infinite"/>
+<circle cx="720.7" cy="10.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="720.7" cy="10.0" r="2.4" fill="#0d2318"/>
+<path d="M795.8,99.0 L795.8,55.0 L815.8,35.0 L815.8,15.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.08s linear 1.85s infinite"/>
+<circle cx="815.8" cy="15.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="815.8" cy="15.0" r="2.4" fill="#0d2318"/>
+<path d="M818.9,99.0 L818.9,55.0 L870.9,3.0 L870.9,10.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.13s linear 0.34s infinite reverse"/>
+<circle cx="870.9" cy="10.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="870.9" cy="10.0" r="2.4" fill="#0d2318"/>
+<path d="M856.0,124.6 L900.0,124.6 L920.0,144.6 L990.0,144.6" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.61s linear 3.97s infinite"/>
+<circle cx="990.0" cy="144.6" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="990.0" cy="144.6" r="2.4" fill="#0d2318"/>
+<path d="M856.0,147.7 L874.0,147.7 L926.0,199.7 L966.0,199.7" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.27s linear 2.36s infinite"/>
+<circle cx="966.0" cy="199.7" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="966.0" cy="199.7" r="2.4" fill="#0d2318"/>
+<path d="M856.0,170.8 L900.0,170.8 L920.0,150.8 L990.0,150.8" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 3.41s linear 2.62s infinite reverse"/>
+<circle cx="990.0" cy="150.8" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="990.0" cy="150.8" r="2.4" fill="#0d2318"/>
+<path d="M856.0,193.9 L900.0,193.9 L920.0,173.9 L990.0,173.9" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 3.79s linear 2.38s infinite"/>
+<circle cx="990.0" cy="173.9" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="990.0" cy="173.9" r="2.4" fill="#0d2318"/>
+<path d="M830.4,231.0 L830.4,261.0 L882.4,313.0 L882.4,320.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 3.43s linear 3.75s infinite"/>
+<circle cx="882.4" cy="320.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="882.4" cy="320.0" r="2.4" fill="#0d2318"/>
+<path d="M807.3,231.0 L807.3,249.0 L843.3,285.0 L843.3,320.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.61s linear 2.19s infinite reverse"/>
+<circle cx="843.3" cy="320.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="843.3" cy="320.0" r="2.4" fill="#0d2318"/>
+<path d="M784.2,231.0 L784.2,275.0 L820.2,311.0 L820.2,320.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.26s linear 3.20s infinite"/>
+<circle cx="820.2" cy="320.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="820.2" cy="320.0" r="2.4" fill="#0d2318"/>
+<path d="M761.1,231.0 L761.1,261.0 L741.1,281.0 L741.1,320.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.09s linear 0.41s infinite"/>
+<circle cx="741.1" cy="320.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="741.1" cy="320.0" r="2.4" fill="#0d2318"/>
+<path d="M724.0,205.4 L694.0,205.4 L658.0,169.4 L618.0,169.4" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.15s linear 0.56s infinite reverse"/>
+<circle cx="618.0" cy="169.4" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="618.0" cy="169.4" r="2.4" fill="#0d2318"/>
+<path d="M724.0,182.3 L694.0,182.3 L658.0,146.3 L560.0,146.3" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.77s linear 0.78s infinite"/>
+<circle cx="560.0" cy="146.3" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="560.0" cy="146.3" r="2.4" fill="#0d2318"/>
+<path d="M724.0,159.2 L694.0,159.2 L642.0,107.2 L602.0,107.2" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.47s linear 0.11s infinite"/>
+<circle cx="602.0" cy="107.2" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="602.0" cy="107.2" r="2.4" fill="#0d2318"/>
+<path d="M724.0,136.1 L694.0,136.1 L658.0,100.1 L618.0,100.1" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 2.75s linear 2.00s infinite reverse"/>
+<circle cx="618.0" cy="100.1" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="618.0" cy="100.1" r="2.4" fill="#0d2318"/>
+<path d="M724.0,193.9 L684.0,193.9 L544.1,54.0 L40.0,54.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 4.19s linear 1.30s infinite"/>
+<circle cx="40.0" cy="54.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="40.0" cy="54.0" r="2.4" fill="#0d2318"/>
+<path d="M724.0,136.1 L684.0,136.1 L544.1,276.0 L40.0,276.0" fill="none" stroke="#ffcf6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 1400" stroke-dashoffset="1426" filter="url(#glow)" style="animation:flow 3.62s linear 3.34s infinite"/>
+<circle cx="40.0" cy="276.0" r="6" fill="#b87333" stroke="#6e4520" stroke-width="1.5"/><circle cx="40.0" cy="276.0" r="2.4" fill="#0d2318"/>
+<rect x="738.0" y="113.0" width="104" height="104" rx="5" fill="#1a1a1a" stroke="#2c2c2c" stroke-width="2"/>
+<circle cx="751.0" cy="126.0" r="4" fill="#2e2e2e"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="790" y="161" text-anchor="middle" font-size="15" font-weight="bold" fill="#bdbdbd" style="fill:#bdbdbd">MK-2026</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="790" y="180" text-anchor="middle" font-size="10" style="fill:#8a8a8a">ARM·AVR·FPGA</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="734.0" y="89.0" font-size="12">U1</text>
+<rect x="600" y="108" width="22" height="10" fill="#7a6a55"/>
+<rect x="600" y="108" width="5" height="10" fill="#d8d8d8"/><rect x="617" y="108" width="5" height="10" fill="#d8d8d8"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="600" y="104" font-size="10">C1</text>
+<rect x="610" y="228" width="22" height="10" fill="#7a6a55"/>
+<rect x="610" y="228" width="5" height="10" fill="#d8d8d8"/><rect x="627" y="228" width="5" height="10" fill="#d8d8d8"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="610" y="224" font-size="10">R7</text>
+<rect x="930" y="92" width="10" height="22" fill="#7a6a55"/>
+<rect x="930" y="92" width="10" height="5" fill="#d8d8d8"/><rect x="930" y="109" width="10" height="5" fill="#d8d8d8"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="930" y="88" font-size="10">C9</text>
+<rect x="944" y="226" width="10" height="22" fill="#7a6a55"/>
+<rect x="944" y="226" width="10" height="5" fill="#d8d8d8"/><rect x="944" y="243" width="10" height="5" fill="#d8d8d8"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="944" y="222" font-size="10">R2</text>
+<rect x="652" y="292" width="16" height="10" fill="#d8d8d8"/><rect class="led" x="655" y="293" width="10" height="8" fill="#ffcf6b" filter="url(#glow)"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="676" y="301" font-size="10">D1 PWR</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="44" y="118" font-size="44" font-weight="bold" letter-spacing="3">MERT KONYAR</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="46" y="152" font-size="16" style="fill:#ffcf6b">Electronics &amp; Communication Engineering · Kocaeli Univ.</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="46" y="186" font-size="14" opacity="0.85">Embedded C · Zephyr/nRF · FPGA (SystemVerilog)</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="46" y="208" font-size="14" opacity="0.85">FMCW Radar DSP · BLE · PCB design</text>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="46" y="238" font-size="13" opacity="0.6">&gt; make flash TARGET=github<tspan class="cur">_</tspan></text>
+<rect x="3" y="3" width="994" height="324" rx="12" fill="none" stroke="#e9e4d4" stroke-opacity="0.35" stroke-width="1.5"/>
+<circle cx="22" cy="22" r="8" fill="#0a0a0a" stroke="#b87333" stroke-width="3"/>
+<circle cx="978" cy="22" r="8" fill="#0a0a0a" stroke="#b87333" stroke-width="3"/>
+<circle cx="22" cy="308" r="8" fill="#0a0a0a" stroke="#b87333" stroke-width="3"/>
+<circle cx="978" cy="308" r="8" fill="#0a0a0a" stroke="#b87333" stroke-width="3"/>
+<text font-family="Courier New,monospace" fill="#e9e4d4" x="970" y="316" text-anchor="end" font-size="10" opacity="0.6">REV 2026 · github.com/lThePhysicist</text>
+</g></svg>
